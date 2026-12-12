@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           # Seeded failure: Python 3.99 does not exist.
-          python-version: "3.99"
+          python-version: "3.12"
       - name: Run tests
         working-directory: scenarios/workflow-config
         run: |
