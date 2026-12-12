@@ -1,0 +1,21 @@
+name: "Scenario: workflow-config (seeded failure)"
+on:
+  push:
+    branches: [main]
+    paths: ["scenarios/workflow-config/**", ".github/workflows/scenario-workflow-config.yml"]
+  pull_request:
+    paths: ["scenarios/workflow-config/**", ".github/workflows/scenario-workflow-config.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # Seeded failure: Python 3.99 does not exist.
+          python-version: "3.99"
+      - name: Run tests
+        working-directory: scenarios/workflow-config
+        run: |
+          pip install pytest
+          pytest -v

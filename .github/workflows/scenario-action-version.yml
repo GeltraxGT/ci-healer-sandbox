@@ -1,0 +1,21 @@
+name: "Scenario: action-version (seeded failure)"
+on:
+  push:
+    branches: [main]
+    paths: ["scenarios/action-version/**", ".github/workflows/scenario-action-version.yml"]
+  pull_request:
+    paths: ["scenarios/action-version/**", ".github/workflows/scenario-action-version.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Seeded failure: v9 does not exist.
+      - uses: actions/setup-python@v9
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        working-directory: scenarios/action-version
+        run: |
+          pip install pytest
+          pytest -v

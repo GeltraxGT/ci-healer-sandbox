@@ -1,0 +1,22 @@
+name: "Scenario: missing-dependency (seeded failure)"
+on:
+  push:
+    branches: [main]
+    paths: ["scenarios/missing-dependency/**", ".github/workflows/scenario-missing-dependency.yml"]
+  pull_request:
+    paths: ["scenarios/missing-dependency/**", ".github/workflows/scenario-missing-dependency.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install pytest
+          pip install -r scenarios/missing-dependency/requirements.txt
+      - name: Run tests
+        working-directory: scenarios/missing-dependency
+        run: pytest -v
